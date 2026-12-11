@@ -1,0 +1,909 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f4">
+  <meta name="description" content="株式会社シンクスの採用情報です。受付スタッフ、一般事務、経理事務、総務事務、広報・PRアシスタント、動画編集スタッフを募集しています。">
+  <title>採用情報｜株式会社シンクス</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&amp;display=swap">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #faf9f4;
+      --paper-2: #f1efe6;
+      --ink: #171815;
+      --ink-2: #22231f;
+      --muted: #51534b;
+      --lemon: #ffe600;
+      --lemon-soft: #fff298;
+      --rule: #cfcec3;
+      --dark-rule: rgba(255,255,255,.14);
+      --gutter: clamp(16px,5vw,84px);
+      --header: 78px;
+      --sans: "Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header) + 18px);
+    }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 500 16px/1.9 var(--sans);
+      font-feature-settings: "palt" 0;
+      -webkit-font-smoothing: antialiased;
+      line-break: strict;
+      word-break: auto-phrase;
+      overflow-wrap: anywhere;
+    }
+    h1, h2, h3, p, figure, ul, ol { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
+    h1, h2, h3 { word-break: keep-all; overflow-wrap: anywhere; }
+    h2 {
+      font-size: clamp(30px,4vw,48px);
+      font-weight: 800;
+      letter-spacing: -.035em;
+      line-height: 1.3;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; font: inherit; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    ::selection { background: var(--lemon); color: var(--ink); }
+    :focus-visible {
+      outline: 3px solid var(--lemon);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 2px var(--ink);
+    }
+    .wrap {
+      width: min(1180px,calc(100% - var(--gutter) * 2));
+      margin-inline: auto;
+    }
+    .nw { white-space: nowrap; }
+    .skip {
+      position: fixed;
+      z-index: 100;
+      top: 10px;
+      left: 12px;
+      padding: 9px 20px;
+      background: var(--ink);
+      color: white;
+      transform: translateY(-160%);
+    }
+    .skip:focus { transform: none; }
+    .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .icon {
+      display: block;
+      flex: none;
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .pill, .job-link, .indeed-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      min-height: 48px;
+      padding: 9px 22px;
+      border-radius: 100px;
+      background: var(--ink);
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    .pill:hover, .job-link:hover { background: #363731; }
+    .pill .icon { width: 17px; height: 17px; }
+    .number {
+      font-family: Arial,Helvetica,sans-serif;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ヘッダー */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgb(250,249,244);
+      border-bottom: 1px solid transparent;
+    }
+    .site-header.is-scrolled { border-bottom-color: var(--rule); }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: calc(var(--header) - 1px);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -.045em;
+      white-space: nowrap;
+    }
+    .main-nav { display: flex; align-items: center; gap: clamp(20px,2.6vw,40px); }
+    .main-nav > a:not(.pill) {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .main-nav > a:not(.pill):is(:hover,:focus-visible),
+    .main-nav .pill[aria-current="page"] {
+      text-decoration: underline 2px var(--lemon);
+      text-underline-offset: 7px;
+    }
+    .main-nav .pill { min-height: 40px; padding-inline: 20px; }
+    .main-nav .pill .icon { color: var(--lemon); width: 15px; height: 15px; }
+    .menu-toggle { display: none; }
+
+    /* 採用情報 */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0,1.12fr) minmax(0,1fr);
+      align-items: center;
+      gap: clamp(32px,5vw,72px);
+      min-height: 460px;
+      padding-block: 44px 64px;
+    }
+    .breadcrumb ol {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .breadcrumb li { display: flex; align-items: center; }
+    .breadcrumb li + li { gap: 10px; }
+    .breadcrumb a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .breadcrumb a:hover { color: var(--ink); }
+    .breadcrumb .icon { width: 13px; height: 13px; transform: rotate(-90deg); }
+    h1 {
+      margin: 17px 0 24px;
+      font-size: clamp(44px,5.6vw,64px);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -.02em;
+    }
+    .headline-strip {
+      position: relative;
+      isolation: isolate;
+      display: inline-block;
+      padding-inline: .12em;
+    }
+    .headline-strip::before {
+      position: absolute;
+      inset: 48% 0 0;
+      z-index: -1;
+      content: "";
+      background: var(--lemon);
+      transform: skewX(-2deg);
+      transform-origin: left center;
+      animation: draw-rule 700ms ease-out 200ms backwards;
+    }
+    @keyframes draw-rule {
+      from { transform: skewX(-2deg) scaleX(0); }
+      to { transform: skewX(-2deg) scaleX(1); }
+    }
+    .hero-sub { max-width: 32em; color: var(--muted); line-height: 1.95; }
+    .jump-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+    .jump-nav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 8px 15px;
+      border: 1px solid var(--ink);
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .jump-nav a:hover { background: var(--paper-2); }
+    .jump-nav .icon { width: 15px; height: 15px; }
+    .hero-frame {
+      --offset: 18px;
+      position: relative;
+      isolation: isolate;
+      margin-left: var(--offset);
+      aspect-ratio: 4 / 3;
+    }
+    .hero-frame::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      transform: translate(calc(0px - var(--offset)),var(--offset));
+      background: var(--lemon);
+    }
+    .hero-frame::after {
+      content: "";
+      position: absolute;
+      top: calc(var(--offset) - 8px);
+      left: calc(0px - var(--offset) - 8px);
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--ink);
+    }
+    .hero-frame img, .welcome-photo img { position: absolute; inset: 0; }
+
+    /* 歓迎する方 */
+    .welcome {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      align-items: center;
+      gap: 24px;
+      padding-block: 112px;
+      border-block: 1px solid var(--rule);
+    }
+    .welcome-photo {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 3 / 2;
+      border-radius: 4px;
+    }
+    .welcome-card {
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(24px,3.2vw,46px);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      background: var(--paper-2);
+    }
+    .welcome-card h2 { font-size: clamp(30px,3vw,40px); }
+    .welcome-list { display: grid; gap: 15px; margin-top: 28px; }
+    .welcome-list li {
+      display: grid;
+      grid-template-columns: 24px minmax(0,1fr);
+      align-items: baseline;
+      gap: 12px;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.7;
+    }
+    .check-box {
+      align-self: start;
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      margin-top: 3px;
+      background: var(--lemon);
+    }
+    .check-box .icon { width: 18px; height: 18px; }
+
+    /* 共通条件：資料の文言をそのまま掲載 */
+    .conditions {
+      display: grid;
+      grid-template-columns: minmax(0,4fr) minmax(0,8fr);
+      align-items: start;
+      gap: 32px;
+      padding-block: 112px;
+    }
+    .conditions-heading { position: sticky; top: calc(var(--header) + 36px); }
+    .conditions-heading h2 { font-size: clamp(30px,3.25vw,44px); }
+    .tag {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 4px 14px;
+      border: 1px solid var(--ink);
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .conditions-list { border-top: 2px solid var(--ink); }
+    .conditions-list li {
+      display: grid;
+      grid-template-columns: 10px minmax(0,1fr);
+      gap: 20px;
+      padding: 17px 4px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .conditions-list li::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      margin-top: .63em;
+      background: var(--ink);
+    }
+
+    /* 募集職種 */
+    .jobs { padding-block: 80px 112px; border-top: 1px solid var(--rule); }
+    .section-lead { max-width: 36em; margin-top: 18px; color: var(--muted); }
+    .job-grid {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 24px;
+      margin-top: 36px;
+    }
+    .job-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 32px;
+      border: 1px solid var(--rule);
+      border-top: 4px solid var(--ink);
+      background: #fff;
+    }
+    .job-card:hover, .job-card:focus-within { border-top-color: var(--lemon); }
+    .job-number {
+      display: inline-block;
+      padding: 4px 9px;
+      background: var(--lemon);
+      font-size: 23px;
+      line-height: 1;
+      letter-spacing: -.04em;
+    }
+    .job-card h3 {
+      margin: 16px 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -.025em;
+      line-height: 1.5;
+    }
+    .tasks {
+      display: grid;
+      gap: 5px;
+      margin-bottom: 26px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .tasks li { position: relative; padding-left: 1.45em; }
+    .tasks li::before {
+      position: absolute;
+      top: .94em;
+      left: 0;
+      width: .8em;
+      height: 1px;
+      content: "";
+      background: var(--ink);
+    }
+    .job-link { margin-top: auto; min-height: 44px; }
+    .job-link::after, .indeed-link::after {
+      content: "";
+      flex: none;
+      width: 17px;
+      height: 17px;
+      background: currentColor;
+      clip-path: polygon(4% 45%,77% 45%,45% 13%,52% 6%,96% 50%,52% 94%,45% 87%,77% 55%,4% 55%);
+    }
+    .jobs-note { margin-top: 22px; color: var(--muted); font-size: 15px; }
+
+    /* 応募の流れ */
+    .flow { padding-block: 96px; background: var(--paper-2); }
+    .steps {
+      --gap: 36px;
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: var(--gap);
+      margin-top: 42px;
+    }
+    .steps li { position: relative; }
+    .step-number {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--lemon);
+      font-size: 20px;
+      line-height: 1;
+    }
+    .step-copy {
+      display: block;
+      margin-top: 16px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .steps li:not(:last-child)::before,
+    .steps li:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: calc(12px - var(--gap));
+    }
+    .steps li:not(:last-child)::before {
+      top: 24px;
+      left: 60px;
+      height: 1px;
+      background: var(--ink);
+    }
+    .steps li:not(:last-child)::after {
+      top: 21px;
+      width: 7px;
+      height: 7px;
+      border-top: 1px solid;
+      border-right: 1px solid;
+      transform: rotate(45deg);
+    }
+
+    /* お問い合わせ・ご応募 */
+    .contact {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      margin-block: 96px;
+      padding: 56px;
+      overflow: hidden;
+      border-radius: 6px;
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .contact h2 { font-size: clamp(30px,3vw,40px); }
+    .contact p { max-width: 36em; margin-top: 16px; color: #d8d7cf; }
+    .indeed-link { flex: none; background: var(--lemon); color: var(--ink); }
+    .indeed-link:hover { background: var(--lemon-soft); }
+    .card-geometry {
+      position: absolute;
+      z-index: -1;
+      right: 0;
+      bottom: 0;
+      width: 120px;
+      height: 60px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .card-geometry::before {
+      content: "";
+      position: absolute;
+      inset: 20px -16px auto auto;
+      width: 120px;
+      height: 60px;
+      border-radius: 120px 120px 0 0;
+      background: var(--lemon);
+    }
+    .card-geometry::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 4px;
+      width: 18px;
+      height: 18px;
+      background: var(--paper);
+    }
+
+    /* フッター */
+    .site-footer { padding: 72px 0 32px; background: var(--ink); color: var(--paper); }
+    .footer-top { display: flex; align-items: start; justify-content: space-between; gap: 40px; }
+    .footer-name { margin-bottom: 14px; font-size: 22px; font-weight: 900; letter-spacing: -.035em; }
+    .footer-address { color: #c9c8bf; font-size: 14px; font-style: normal; }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
+    .footer-nav a, .back-top {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .footer-nav a:hover, .back-top:hover { text-decoration: underline; text-underline-offset: 5px; }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 54px;
+      padding-top: 20px;
+      border-top: 1px solid var(--dark-rule);
+    }
+    .footer-bottom small { color: #c9c8bf; font-size: 12px; }
+    .back-top { gap: 9px; }
+    .back-top .icon { width: 16px; height: 16px; }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .js .enter-view { animation: fade-up 500ms ease-out; }
+
+    @media (max-width: 960px) {
+      :root { --header: 64px; }
+      .header-inner { flex-wrap: wrap; gap: 0; }
+      .header-inner .brand { min-height: calc(var(--header) - 1px); }
+      .main-nav { width: 100%; flex-wrap: wrap; gap: 4px 20px; padding-bottom: 12px; }
+      .js .menu-toggle {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border: 1px solid var(--rule);
+        border-radius: 50%;
+        background: var(--paper);
+        cursor: pointer;
+      }
+      .menu-toggle span {
+        display: block;
+        position: relative;
+        width: 18px;
+        height: 8px;
+        border-block: 2px solid var(--ink);
+      }
+      .menu-toggle[aria-expanded="true"] span { border: 0; }
+      .menu-toggle[aria-expanded="true"] span::before,
+      .menu-toggle[aria-expanded="true"] span::after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 0;
+        width: 18px;
+        height: 2px;
+        background: var(--ink);
+        transform: rotate(45deg);
+      }
+      .menu-toggle[aria-expanded="true"] span::after { transform: rotate(-45deg); }
+      .js .main-nav {
+        position: absolute;
+        inset: 100% 0 auto;
+        display: none;
+        padding: 8px var(--gutter) 20px;
+        border-bottom: 1px solid var(--rule);
+        background: var(--paper);
+        max-height: calc(100svh - var(--header));
+        overflow-y: auto;
+      }
+      .js .main-nav.is-open { display: grid; gap: 0; }
+      .main-nav > a:not(.pill) { min-height: 50px; border-bottom: 1px solid var(--rule); }
+      .main-nav .pill { justify-self: start; min-height: 44px; margin-top: 12px; }
+      .welcome-card { padding: 24px; }
+      .footer-nav { display: grid; grid-template-columns: auto auto; }
+    }
+
+    @media (max-width: 760px) {
+      :root { --gutter: 16px; }
+      body { font-size: 15px; }
+      .hero, .welcome, .conditions, .job-grid, .steps { grid-template-columns: minmax(0,1fr); }
+      .hero { min-height: 0; gap: 32px; padding-block: 20px 54px; }
+      h1 { margin: 13px 0 21px; font-size: 44px; }
+      .hero-sub { max-width: 36em; }
+      .jump-nav { margin-top: 23px; }
+      .jump-nav a { padding-inline: 13px; gap: 7px; }
+      .hero-frame { --offset: 10px; }
+      .hero-frame::after { width: 12px; height: 12px; left: -16px; top: 4px; }
+      .welcome { gap: 16px; padding-block: 64px; }
+      .welcome-card { padding: 28px 20px; }
+      .welcome-list { gap: 14px; margin-top: 22px; }
+      .welcome-list li { font-size: 17px; }
+      .conditions { gap: 24px; padding-block: 64px; }
+      .conditions-heading { position: static; }
+      .tag { margin-top: 13px; }
+      .conditions-list li { gap: 14px; padding-block: 15px; }
+      .jobs { padding-block: 64px; }
+      .job-grid { gap: 16px; margin-top: 26px; }
+      .job-card { padding: 26px 20px; }
+      .flow { padding-block: 64px; }
+      .steps { --gap: 28px; margin-top: 28px; }
+      .steps li { display: grid; grid-template-columns: 48px minmax(0,1fr); align-items: center; gap: 16px; }
+      .step-copy { margin-top: 0; }
+      .steps li:not(:last-child)::before {
+        inset: 54px auto calc(6px - var(--gap)) 24px;
+        width: 1px;
+        height: auto;
+      }
+      .steps li:not(:last-child)::after {
+        inset: auto auto calc(6px - var(--gap)) 21px;
+        transform: rotate(135deg);
+      }
+      .contact {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 24px;
+        margin-block: 64px;
+        padding: 32px 20px 60px;
+      }
+      .contact h2 span { display: inline-block; }
+      .indeed-link { width: 100%; }
+      .card-geometry { width: 94px; height: 40px; }
+      .card-geometry::before { width: 80px; height: 40px; top: 10px; right: -8px; }
+      .site-footer { padding-block: 48px 20px; }
+      .footer-top { flex-direction: column; gap: 24px; }
+      .footer-nav { gap: 0 28px; }
+      .footer-bottom { margin-top: 28px; flex-wrap: wrap; gap: 4px 14px; }
+      .footer-address { font-size: 15px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+    @media print {
+      .site-header, .menu-toggle, .back-top, .skip, .jump-nav { display: none; }
+      .conditions-heading { position: static; }
+      .job-card, .contact, .steps li { break-inside: avoid; }
+      *, *::before, *::after { animation: none !important; }
+    }
+      /* 12-06 点検: 最後の行に短い字だけ残る折れを減らす */
+    h1, h2, h3, p, li, td, dd { text-wrap: pretty; }
+</style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">本文へ移動</a>
+
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M4 12h15m-7-7 7 7-7 7"/></symbol>
+      <symbol id="arrow-up" viewBox="0 0 24 24"><path d="M12 20V5m-7 7 7-7 7 7"/></symbol>
+      <symbol id="chevron-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    </defs>
+  </svg>
+
+  <header id="header" class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">株式会社シンクス</a>
+      <button class="menu-toggle" type="button" aria-controls="main-navigation" aria-expanded="false" aria-label="メニューを開く">
+        <span aria-hidden="true"></span>
+      </button>
+      <nav id="main-navigation" class="main-nav" aria-label="メインナビゲーション">
+        <a href="index.html#about">会社について</a>
+        <a href="index.html#business">事業内容</a>
+        <a href="index.html#company">会社概要</a>
+        <a class="pill" href="recruit.html" aria-current="page">採用情報<svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="recruit-hero" class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <nav class="breadcrumb" aria-label="パンくず">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg><span aria-current="page">採用情報</span></li>
+          </ol>
+        </nav>
+        <h1 id="hero-title"><span class="headline-strip">採用情報</span></h1>
+        <p class="hero-sub">株式会社シンクスでは、6つの職種でスタッフを募集しています。全職種とも正社員で、条件は同じです。</p>
+        <nav class="jump-nav" aria-label="ページ内メニュー">
+          <a href="#jobs">募集職種<svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg></a>
+          <a href="#conditions">全職種共通の条件<svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg></a>
+          <a href="#flow">応募の流れ<svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg></a>
+        </nav>
+      </div>
+      <figure class="hero-frame">
+        <img src="img/stock-1.jpg" alt="明るいオフィスのテーブルで打ち合わせをする四人" width="2400" height="1600" loading="eager" fetchpriority="high">
+      </figure>
+    </section>
+
+    <section id="welcome" class="wrap welcome" aria-labelledby="welcome-title" data-reveal>
+      <figure class="welcome-photo">
+        <img src="img/stock-4.jpg" alt="オフィスで笑顔で話し合うチーム" width="2400" height="1600" loading="eager" decoding="async">
+      </figure>
+      <div class="welcome-card">
+        <h2 id="welcome-title">こんな方を<wbr>歓迎します</h2>
+        <ul class="welcome-list">
+          <li><span class="check-box" aria-hidden="true"><svg class="icon"><use href="#check"/></svg></span><span>未経験の方も歓迎します</span></li>
+          <li><span class="check-box" aria-hidden="true"><svg class="icon"><use href="#check"/></svg></span><span>パソコンの文字入力とメールができる方</span></li>
+          <li><span class="check-box" aria-hidden="true"><svg class="icon"><use href="#check"/></svg></span><span>高卒以上の方</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="conditions" class="wrap conditions" aria-labelledby="conditions-title" data-reveal>
+      <div class="conditions-heading">
+        <h2 id="conditions-title"><span style="white-space:nowrap">全職種共通の条件</span></h2>
+      </div>
+      <ul class="conditions-list" aria-labelledby="conditions-title">
+        <li><span>正社員</span></li>
+        <li><span class="nw">月給25万円〜30万円</span></li>
+        <li><span>固定残業代なし</span></li>
+        <li><span>9:00〜18:00（休憩60分）</span></li>
+        <li><span>土日祝休み・<span class="nw">年間休日120日以上</span></span></li>
+        <li><span>交通費支給</span></li>
+        <li><span>社会保険完備</span></li>
+        <li><span>試用期間3か月（条件は同じ）</span></li>
+        <li><span>品川オフィス<span style="white-space:nowrap">（最寄り駅：品川駅）</span></span></li>
+      </ul>
+    </section>
+
+    <section id="jobs" class="wrap jobs" aria-labelledby="jobs-title">
+      <div data-reveal>
+        <h2 id="jobs-title">募集職種</h2>
+        <p class="section-lead">それぞれの職種の主な仕事です。くわしい内容は各求人ページをご覧ください。</p>
+      </div>
+      <div class="job-grid">
+        <article class="job-card" aria-labelledby="job-01" data-reveal>
+          <span class="number job-number">01</span>
+          <h3 id="job-01"><span class="nw">受付スタッフ</span></h3>
+          <ul class="tasks">
+            <li>来客のお出迎えと、担当者への<span style="white-space:nowrap">取り次ぎ</span></li>
+            <li>電話やメールで届く<span style="white-space:nowrap"><span style="white-space:nowrap">お問い合わせ</span>への返答</span></li>
+            <li>書類づくりと整理、パソコンへの<span style="white-space:nowrap">データ入力</span></li>
+          </ul>
+          <a class="job-link" href="#" data-indeed-job="uketsuke">求人を見る</a>
+        </article>
+        <article class="job-card" aria-labelledby="job-02" data-reveal>
+          <span class="number job-number">02</span>
+          <h3 id="job-02"><span class="nw">一般事務</span></h3>
+          <ul class="tasks">
+            <li>見積書や請求書づくりと、<span style="white-space:nowrap">その整理</span></li>
+            <li>WordやExcelでの入力と<span style="white-space:nowrap">資料づくり</span></li>
+            <li>電話やメールの受け答え</li>
+          </ul>
+          <a class="job-link" href="#" data-indeed-job="ippan">求人を見る</a>
+        </article>
+        <article class="job-card" aria-labelledby="job-03" data-reveal>
+          <span class="number job-number">03</span>
+          <h3 id="job-03"><span class="nw">経理事務</span></h3>
+          <ul class="tasks">
+            <li>請求書をつくって送り、入金を<span style="white-space:nowrap">チェック</span></li>
+            <li>経費精算の処理</li>
+            <li>会計ソフトへの<span style="white-space:nowrap">数字の入力</span></li>
+          </ul>
+          <a class="job-link" href="#" data-indeed-job="keiri">求人を見る</a>
+        </article>
+        <article class="job-card" aria-labelledby="job-04" data-reveal>
+          <span class="number job-number">04</span>
+          <h3 id="job-04"><span class="nw">総務事務</span></h3>
+          <ul class="tasks">
+            <li>オフィスの備品や消耗品の管理と、<span style="white-space:nowrap">足りない物の発注</span></li>
+            <li>社内の書類を<span style="white-space:nowrap">つくって整理</span></li>
+            <li>電話やメールの受け答えと<span style="white-space:nowrap">来客の対応</span></li>
+          </ul>
+          <a class="job-link" href="#" data-indeed-job="somu">求人を見る</a>
+        </article>
+        <article class="job-card" aria-labelledby="job-05" data-reveal>
+          <span class="number job-number">05</span>
+          <h3 id="job-05"><span class="nw">広報・PRアシスタント</span></h3>
+          <ul class="tasks">
+            <li>SNS・Webサイトのお知らせの<span style="white-space:nowrap">作成と投稿</span></li>
+            <li>プレスリリース・<span style="white-space:nowrap">資料づくりの補助</span></li>
+            <li>メディアや取引先からの<span style="white-space:nowrap"><span style="white-space:nowrap">お問い合わせ</span>対応</span></li>
+          </ul>
+          <a class="job-link" href="#" data-indeed-job="pr">求人を見る</a>
+        </article>
+        <article class="job-card" aria-labelledby="job-06" data-reveal>
+          <span class="number job-number">06</span>
+          <h3 id="job-06"><span class="nw">動画編集スタッフ</span></h3>
+          <ul class="tasks">
+            <li>SNSや広告に使うショート動画の編集（カット、テロップや<span style="white-space:nowrap">BGMの挿入）</span></li>
+            <li>撮った素材の整理</li>
+            <li>投稿で使うサムネイルの作成</li>
+          </ul>
+          <a class="job-link" href="#" data-indeed-job="douga">求人を見る</a>
+        </article>
+      </div>
+      <p class="jobs-note">ご応募はIndeedから受け付けています。</p>
+    </section>
+
+    <section id="flow" class="flow" aria-labelledby="flow-title">
+      <div class="wrap" data-reveal>
+        <h2 id="flow-title">応募の流れ</h2>
+        <ol class="steps">
+          <li><span class="number step-number">01</span><span class="step-copy">Indeedから応募</span></li>
+          <li><span class="number step-number">02</span><span class="step-copy">担当者からメールかお電話でご連絡</span></li>
+          <li><span class="number step-number">03</span><span class="step-copy">面談はオンラインで30分ほど</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="contact" class="wrap contact" aria-labelledby="contact-title" data-reveal>
+      <div>
+        <h2 id="contact-title"><span><span style="white-space:nowrap">お問い合わせ</span></span><span>・ご応募</span></h2>
+        <p>採用に関する<span style="white-space:nowrap">お問い合わせ</span>・ご応募はIndeedからお願いします。</p>
+      </div>
+      <a class="indeed-link" href="#" data-indeed="company">Indeedで求人を見る</a>
+      <span class="card-geometry" aria-hidden="true"></span>
+    </section>
+  </main>
+
+  <footer id="footer" class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <p class="footer-name">株式会社シンクス</p>
+          <address class="footer-address">
+            <span class="nw">〒150-0031</span> 東京都渋谷<span style="white-space:nowrap">区桜丘町</span><br>
+            <span class="nw">JR「渋谷駅」</span>新南改札から<span class="nw">徒歩5分</span>
+          </address>
+        </div>
+        <nav class="footer-nav" aria-label="フッターナビゲーション">
+          <a href="index.html#about">会社について</a>
+          <a href="index.html#business">事業内容</a>
+          <a href="index.html#company">会社概要</a>
+          <a href="recruit.html" aria-current="page">採用情報</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <small>© 2026 株式会社シンクス</small>
+        <a class="back-top" href="#top">ページの先頭へ<svg class="icon" aria-hidden="true"><use href="#arrow-up"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const header = document.getElementById('header');
+      const menu = header.querySelector('.menu-toggle');
+      const nav = document.getElementById('main-navigation');
+
+      function setMenu(open) {
+        menu.setAttribute('aria-expanded', String(open));
+        menu.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+        nav.classList.toggle('is-open', open);
+      }
+
+      menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+      nav.addEventListener('click', event => {
+        if (event.target.closest('a')) setMenu(false);
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+          setMenu(false);
+          menu.focus();
+        }
+      });
+      document.addEventListener('pointerdown', event => {
+        if (!header.contains(event.target)) setMenu(false);
+      });
+      header.addEventListener('focusout', event => {
+        if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
+      });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 960) setMenu(false);
+      });
+
+      function preventPlaceholder(event) {
+        if (event.target instanceof Element &&
+            event.target.closest('a.indeed-link[href="#"],a.job-link[href="#"]')) {
+          event.preventDefault();
+        }
+      }
+      document.addEventListener('click', preventPlaceholder, true);
+      document.addEventListener('auxclick', preventPlaceholder, true);
+
+      document.documentElement.classList.add('js');
+      let scheduled = false;
+      function updateNavigation() {
+        scheduled = false;
+        header.classList.toggle('is-scrolled', window.scrollY > 8);
+      }
+      window.addEventListener('scroll', () => {
+        if (!scheduled) {
+          scheduled = true;
+          requestAnimationFrame(updateNavigation);
+        }
+      }, { passive: true });
+      updateNavigation();
+
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('enter-view');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0 });
+        document.querySelectorAll('[data-reveal]').forEach(element => {
+          if (element.getBoundingClientRect().top >= window.innerHeight) observer.observe(element);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
